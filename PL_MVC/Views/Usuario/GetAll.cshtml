@@ -1,0 +1,141 @@
+﻿@model ML.Usuario
+@{
+    ViewBag.Title = "GetAll";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+    body {
+        background-image: url(https://64.media.tumblr.com/b04468e7540dfca85fe9c13e241e1d61/c055d9533e4c2789-31/s1280x1920/9ec4dfda6a7bf824733baba0d10681f4e397a61a.gif);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+
+    }
+
+    .text {
+        margin-top: 2px;
+    }
+
+    
+ 
+</style>
+
+
+<div class="container mt-4">
+    @if (ViewBag.mensaje != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @ViewBag.mensaje
+        </div>
+    }
+
+    <div class="row">
+        <div class="up">
+            <h2>Usuarios</h2>
+            <a href="@Url.Action("Form", "Usuario", new {BorrarSesion=true, Model})" class="btn btn-success">Agregar <i class="bi bi-person-fill-add" style="font-size:20px;"></i> </a>
+        </div>
+
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-12">
+
+            @if (Model.Usuarios != null)
+            {
+                <table class="table table-striped table-borderless table-hover" style="background-color: #ffffff59; backdrop-filter: blur(4px); --bs-table-hover-bg: rgba(102, 19, 119, 0.21); ">
+                    <thead class="text">
+                        <tr>
+
+                            <th>UserName</th>
+                            <th>Nombre</th>
+                           
+                            <th>Email</th>
+                            <th>Password</th>
+                            <th>Sexo</th>   
+                            <th>Telefono</th>
+                            <th>Celular</th>
+                            <th>Fecha de Nacimiento</th>
+                            <th>CURP</th>
+                            <th>Rol</th>
+                            <th>Editar</th>
+                            <th>Eliminar</th>
+
+                        </tr>
+                    </thead>
+                    <tr>
+                    <tbody>
+                        @foreach (ML.Usuario usuario in Model.Usuarios)
+                        {
+                            <tr>
+
+                                <td>@usuario.UserName</td>
+                                <td>@usuario.Nombre @usuario.ApellidoPaterno @usuario.ApellidoMaterno</td>
+                                <td>@usuario.Email</td>
+                                <td>@usuario.Password</td>
+                                <td>@usuario.Sexo</td>
+                                <td>@usuario.Telefono</td>
+                                <td>@usuario.Celular</td>
+                                <td>@usuario.FechaNacimiento</td>
+                                <td>@usuario.Curp</td>
+                                <td>@usuario.Rol.Nombre</td>
+                              
+                                <td>
+                                    <a href="@Url.Action("Form", "Usuario" , new { IdUsuario = usuario.IdUsuario, BorrarSesion=true } )" class="btn btn-warning">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                </td>
+
+                                <td>
+                                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="UsuarioDelete(@usuario.IdUsuario, '@usuario.Nombre')">
+                                        <i class="bi bi-trash3-fill"></i>
+
+                                    </button>
+
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    No se encontraron resgitros para la tabla Usuario. Error @ViewBag.mensaje
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Eliminar Usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Estas seguro que deseas eliminar el Usuario: <span id="NombreUsuario"></span>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <a id="btnEliminarUsuario" href="" class="btn btn-danger">Eliminar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@Scripts.Render("~/bundles/jquery")
+@*<script src="~/Scripts/jquery-3.4.1.min.js"></script>*@
+<script>
+    function UsuarioDelete(IdUsuario, NombreUsuario) {
+        $('#NombreUsuario').text(NombreUsuario)
+        $('#btnEliminarUsuario').attr('href', '@Url.Action("Delete", "Usuario")' + '?IdUsuario=' + IdUsuario)
+    }
+</script>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="642d6ce11fa24365aff3bbcf65ed93cc" Name="Diagram1">
+        <EntityTypeShape EntityType="IAriasProgramacionNcapasModel.Rol" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="IAriasProgramacionNcapasModel.Usuario" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="IAriasProgramacionNcapasModel.fk_Usuario_Rol" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="IAriasProgramacionNcapasModel.ImagenUsuario" Width="1.5" PointX="5.25" PointY="1.875" />
+        <AssociationConnector Association="IAriasProgramacionNcapasModel.FK__ImagenUsu__IdUsu__5CD6CB2B" />
+        <EntityTypeShape EntityType="IAriasProgramacionNcapasModel.Colonia" Width="1.5" PointX="9.875" PointY="6.125" />
+        <EntityTypeShape EntityType="IAriasProgramacionNcapasModel.Direccion" Width="1.5" PointX="12.125" PointY="3.375" />
+        <EntityTypeShape EntityType="IAriasProgramacionNcapasModel.Estado" Width="1.5" PointX="5.375" PointY="6.375" />
+        <EntityTypeShape EntityType="IAriasProgramacionNcapasModel.Municipio" Width="1.5" PointX="7.625" PointY="6.25" />
+        <AssociationConnector Association="IAriasProgramacionNcapasModel.FK__Colonia__IdMunic__74AE54BC" />
+        <AssociationConnector Association="IAriasProgramacionNcapasModel.FK__Direccion__IdCol__778AC167" />
+        <AssociationConnector Association="IAriasProgramacionNcapasModel.FK__Direccion__IdUsu__787EE5A0" />
+        <AssociationConnector Association="IAriasProgramacionNcapasModel.FK__Municipio__IdEst__71D1E811" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
